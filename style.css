@@ -1,43 +1,201 @@
 /* Variables: change these to retheme the whole site */
 :root {
-  --bg: #111111;
-  --text: #eaeaea;
-  --accent: #4da3ff;
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: Georgia, serif;
-  line-height: 1.6;
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-h1 {
-  font-size: 2.5rem;
-  margin-bottom: 0.25em;
+  --bg: #ffffff;
+  --text: #000000;
+  --accent: #000000;
+  —-h1: var(—text);
+  h1 { color: var(--h1); }
 }
 
 nav {
-  display: flex;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+        display: flex;
   gap: 20px;
   padding-bottom: 20px;
-  border-bottom: 1px solid #333;
+  border-bottom: 2px solid var(--accent);
   margin-bottom: 30px;
 }
+ 
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Baskerville, serif;
+  line-height: 1.3;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  transition: background-color 1.2s ease, color 1.2s ease; /* NEW: makes the page color fade */
+}
 
+html, body {
+  overflow-x: clip;
+}
+ 
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.25em;
+  text-align: center;
+  letter-spacing: -0.05em;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+}
+
+
+
+h2{
+  margin-bottom: 0.25em;
+  text-align: center;
+  letter-spacing: -0.05em;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+}
+ 
+ 
+.card {
+  max-width: 300px;
+  background: #ffffff;
+  padding: 0;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+ 
+.card img {
+  display: block; /* NEW: removes the thin white gap under images */
+}
+ 
+.card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.01) 0%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  transform: skewX(-25deg);
+  z-index: 2;
+  pointer-events: none;
+}
+ 
+.card:hover::before,
+.card:focus::before {
+  animation: shine 2s;
+  animation-iteration-count: infinite;
+}
+ 
+@keyframes shine {
+  100% { left: 125%; }
+}
+ 
 a {
   color: var(--accent);
   text-decoration: none;
+  transition: color 1.2s ease;
 }
-
+ 
 a:hover {
   text-decoration: underline;
 }
-
+ 
 img {
   max-width: 100%;
-  border-radius: 8px;
+  border-radius: 10px;
 }
+ 
+/* ---------- NEW: carousel ---------- */
+.carousel {
+  position: relative;
+  height: 480px;          /* about your cover height + 30px; adjust to fit your covers */
+  perspective: 1000px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+         /* stops far-away covers from causing sideways page scroll */
+}
+ 
+.carousel.dragging {
+  cursor: grabbing;
+}
+ 
+.carousel img {
+  -webkit-user-drag: none;
+}
+ 
+.slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  will-change: transform;
+}
+ 
+/* ---------- NEW: blurb sections ---------- */
+.blurb {
+  display: none;
+  margin-top: 30px;
+}
+ 
+.blurb.active {
+  display: block;
+  animation: blurb-in 0.5s ease;
+}
+ 
+.blurb h2,
+.blurb h3 {
+  color: var(--accent);
+}
+ 
+@keyframes blurb-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- backgrounds ---------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease 1.2s;   /* leaving layer waits 1.2s, then fades */
+}
+.bg.on {
+  z-index: -2;
+  opacity: 1;
+  transition-delay: 0s;                 /* arriving layer fades in right away */
+}
+
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;                          /* above gradients, below your page content */
+  pointer-events: none;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  body, a { transition: none; }
+  .blurb.active { animation: none; }
+  .bg { transition: none; }
+}
+
+body {
+  animation: page-in 0.4s ease;
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+body.leaving {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+ 

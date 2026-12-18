@@ -3,32 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>test</title>
+  <title>kal-10</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="writing.html">Writing</a>
-    <a href="contact.html">Contact</a>
+    <a href="index.html">home</a>
+    <a href="about.html">about</a>
+    <a href="contact.html">contact</a>
   </nav>
-
-  <h1>test</h1>
-  <h2>This is an example of a header 2.</h2>
-  <h3>This is an example of a header 3.</h3>
-  <h4>this is an example of a header 4.</h4>
-  <h5>this is an example of a header 5.</h5>
-  <h6>this is an example of a header 6.</h6>
-  <p>this is an example of some text that i am writing right here!</p>
-  <p>this is some more text that i am adding here!</p>
-  <ul>
-   <li>first item!</li>
-   <li>second item!</li>
-  </ul>
-  <details>
-   <summary>This is an accordion!</summary>
-   <p>testing accordion. why isn't it working?!</p>
-  </details>
+ 
+  <h1>select works</h1>
+ 
+  <!-- One .slot per book. Order here = order in the carousel.
+       The hue-rotate filters are only so you can tell the placeholder covers apart.
+       Delete the style="" and swap the src for each real cover. -->
+  <div class="carousel" id="carousel" tabindex="0" aria-label="Book covers. Click, drag, or use the arrow keys.">
+    <div class="slot"><div class="card"><img src="websiteAssets/0-maincover.jpg" alt="Cover of Book One"></div></div>
+    <div class="slot"><div class="card"><img src="websiteAssets/0-maincoversbm.png" alt="Cover of Book Two"></div></div>
+    <div class="slot"><div class="card"><img src="websiteAssets/0-SBSMainCover.jpg" alt="Cover of Book Three"></div></div>
+    <div class="slot"><div class="card"><img src="websiteAssets/sbsw-maincover.png" alt="Cover of Book Four"></div></div>
+  </div>
+ 
+  <!-- One .blurb per book, in the SAME order as the covers above.
+       data-bg = page background color, data-accent = link/heading color.
+       Inside each section, use any headers and paragraphs you like. -->
+  <section class="blurb" data-gradient="linear-gradient(180deg, #c9e4f7 0%, #133a54 150%)" data-h1="#ffffff" data-text="#ffffff" data-accent="#ffffff" data-fx="storm">
+    <h2>Her father ordered the deaths of the only two people she cared about. Now, she'll take everything from him.</h2>
+    <p><br>
+After the system apocalypse ravaged the world, the remnants of humanity gathered under the guilds. Led by invincible soulbound warriors, they were hailed as saviors. Then saviors became rulers. Rulers became tyrants.<br><br>
+Viviana was born at the top of that world.<br><br>
+As the daughter of the patriarch of Adler-Stern, the greatest guild humanity had ever known, she was supposed to be raised as a weapon. Then she was ordered to kill the only two people she cared about. She obeyed. She failed.<br><br>
+Years later, her father sends her to the Central Academy for the Soulbound. She arrives with no influence, no power, and no followers befitting her name.<br><br>
+Viviana doesn't need a guild. She doesn't need a retinue of sycophants. Armed with her sword, her wits, and the lightning affinity that separated her from her father's legacy, Viviana is going to claw her way to the top of the academy, crushing anyone in her path in pursuit of a perfect revenge.<br><br>
+But when a brutal chain of murders sweeps through the academy, and whispers of revolution spread through guild-ruled humanity, Viviana is forced to realize revenge isn't as simple as it seems...<br><br>
+</p>
+<a href="https://www.royalroad.com/fiction/148791/soulbound-lightning-book-2-complete">read on rr</a>
+<br>
+<a href="https://www.patreon.com/cw/Kal_10">read on patreon</a>
+  </section>
+ 
+<section class="blurb" data-gradient="linear-gradient(160deg, #7333d6 -10%, #111111 100%)" data-accent="#c7b8ff" data-text="#f3f0ff" data-fx="stars">
+    <h2>COMING SOON</h2>
+  </section>
+ 
+  <section class="blurb" data-gradient="linear-gradient(160deg, #a6c1ca 0%, #182424 100%)" data-h1="#ffffff" data-text="#ffffff" data-accent="#97edd2" data-fx="snow">
+    <h2>Every soulbound in Central gets a sword. Xavian Summers got a staff.</h2>
+    <p><br>
+Decades after the system apocalypse, the survivors built Central, the last city of humanity. Xavian spent years training his swordplay, hoping to one day be strong enough to reunite with his parents outside its walls. Then he turned sixteen, and the system had other plans. Swordplay? Screw that.<br><br>
+Now he's a mage in Central Academy, a school built for swordsmen. Every student is fighting to climb the rankings and prove themselves to humanity, and the competition is only getting uglier. The factions that rule Central have their hooks in the academy, and none of them intend to share the pie.<br><br>
+Everyone else simply uses the system. Xavian can read the fundamental knowledge behind it. The factions are about to notice.<br><br>
+First the academy, then the factions, then all of humanity will have to live with the truth: Xavian Summers is the only mage.<br><br>
+</p>
+<a href="https://www.royalroad.com/fiction/192926/soulbound-sorcery-mage-academy-strong-to-op-litrpg">read on rr</a>
+<br>
+<a href="https://www.patreon.com/cw/Kal_10">read on patreon</a>
+  </section>
+ 
+  <section class="blurb" data-gradient="linear-gradient(160deg, #020326 0%, #000000 100%)" data-accent="#1d6fd6" data-h1="#ffffff" data-fx="embers" data-text="#ffffff">
+    <h2>COMING SOON</h2>
+  </section>
+ 
+  <script src="fx/engine.js"></script>
+<script src="fx/embers.js"></script>
+<script src="fx/snow.js"></script>
+<script src="fx/stars.js"></script>
+<script src="fx/storm.js"></script>
+<script src="script.js"></script>
+<script src="carousel.js"></script>
 </body>
 </html>
+ 
